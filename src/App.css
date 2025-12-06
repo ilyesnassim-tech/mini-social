@@ -1,0 +1,234 @@
+/* src/App.css */
+
+/* --- Général --- */
+.container {
+  padding: 40px 20px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+h1, h2, h3 {
+  color: var(--color-primary);
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+p {
+  line-height: 1.6;
+}
+
+/* --- Navigation Header --- */
+header {
+  padding: 20px 40px;
+  background-color: rgba(3, 3, 15, 0.9); /* Fond légèrement transparent */
+  border-bottom: 1px solid var(--color-primary);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+header a {
+    text-decoration: none;
+    padding: 5px 10px;
+    transition: color 0.2s, text-shadow 0.2s;
+    border-bottom: 2px solid transparent; /* Ajout pour aligner avec l'effet NavLink */
+    margin-top: 2px; /* Ajustement */
+}
+
+header a:hover {
+    color: var(--color-primary) !important;
+    text-shadow: 0 0 5px var(--color-primary);
+}
+
+
+/* --- Boutons --- */
+.animated-button {
+  padding: 15px 30px;
+  margin: 10px;
+  border: none;
+  border-radius: 8px;
+  font-size: 1.1em;
+  font-family: var(--font-family-main);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-decoration: none;
+  display: inline-block;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.primary-button {
+  background-color: var(--color-primary);
+  color: var(--color-dark);
+  box-shadow: 0 0 10px var(--color-primary);
+}
+
+.primary-button:hover {
+  background-color: #00e5ff;
+  transform: translateY(-3px) scale(1.02);
+  box-shadow: 0 0 20px var(--color-primary);
+}
+
+.secondary-button {
+  background-color: transparent;
+  color: var(--color-secondary);
+  border: 2px solid var(--color-secondary);
+  box-shadow: 0 0 10px var(--color-secondary);
+}
+
+.secondary-button:hover {
+  background-color: var(--color-secondary);
+  color: var(--color-dark);
+  transform: translateY(-3px) scale(1.02);
+  box-shadow: 0 0 20px var(--color-secondary);
+}
+
+/* --- Landing Page --- */
+.landing-page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  /* Fond style espace/galaxie */
+  background: 
+    radial-gradient(ellipse at bottom, #0d1a33 0%, #03030f 80%),
+    url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%"><defs><filter id="n" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.6" numOctaves="3" result="t"/><feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 2 -1" result="c"/><feBlend mode="screen" in="t" in2="c" /></filter></defs><rect width="100%" height="100%" fill="#03030f" filter="url(%23n)"/></svg>') fixed;
+  background-size: cover;
+  background-blend-mode: screen;
+}
+
+.landing-title {
+  font-size: 4em;
+  margin-bottom: 0.1em;
+  color: var(--color-text);
+  text-shadow: 0 0 15px var(--color-primary), 0 0 30px #00e5ff;
+}
+
+.landing-subtitle {
+  font-size: 1.5em;
+  color: #a0a0ff;
+  margin-bottom: 40px;
+}
+
+.button-group {
+  margin-top: 30px;
+}
+
+/* --- Domains Page --- */
+.domains-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 30px;
+  padding-top: 20px;
+}
+
+.domain-card {
+  background-color: var(--color-dark);
+  border-radius: 12px;
+  padding: 30px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  border: 2px solid transparent;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.5);
+  display: block; 
+  text-decoration: none; 
+  color: var(--color-text); 
+}
+
+.domain-card:hover {
+  transform: scale(1.05); /* Zoom léger */
+  border-color: var(--color-primary); /* Changement de couleur */
+  box-shadow: 0 0 25px rgba(0, 188, 212, 0.7);
+}
+
+.domain-card h3 {
+  margin-top: 15px;
+  margin-bottom: 5px;
+  font-size: 1.8em;
+  color: var(--color-text);
+  transition: color 0.3s;
+}
+
+.domain-card:hover h3 {
+    color: var(--color-primary);
+}
+
+.domain-card .icon {
+  font-size: 3em;
+  display: block;
+  margin-bottom: 10px;
+}
+
+/* --- Pages de Domaine (Astronomy, AI, Medicine) --- */
+.astronomy-page h2 {
+    color: var(--color-secondary);
+    text-shadow: 0 0 10px var(--color-secondary);
+}
+
+.astronomy-section {
+  background-color: var(--color-dark);
+  padding: 25px;
+  border-radius: 10px;
+  margin-bottom: 30px;
+  border-left: 5px solid var(--color-primary);
+  box-shadow: 0 3px 15px rgba(0, 0, 0, 0.3);
+}
+
+.astronomy-section h3 {
+  text-align: left;
+  color: var(--color-primary);
+  border-bottom: 1px solid rgba(0, 188, 212, 0.3);
+  padding-bottom: 5px;
+  margin-top: 0;
+}
+
+.quiz-container {
+    padding: 30px;
+    background-color: #1a0a25; /* Couleur sombre tirée du violet/magenta */
+    border-radius: 15px;
+    border: 2px solid var(--color-secondary);
+    margin-top: 40px;
+    text-align: center;
+}
+
+.quiz-container button {
+    background-color: #4a0d4c;
+    color: var(--color-text);
+    border: none;
+    padding: 10px 20px;
+    margin: 5px;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.2s, transform 0.1s;
+    font-family: var(--font-family-main);
+}
+
+.quiz-container button:hover:not(:disabled) {
+    background-color: var(--color-secondary);
+    transform: scale(1.05);
+}
+
+.quiz-container button:disabled {
+    cursor: default;
+    opacity: 0.7;
+}
+
+.quiz-result {
+    margin-top: 15px;
+    font-size: 1.2em;
+    font-weight: bold;
+}
+
+.result-correct {
+    color: limegreen;
+}
+
+.result-incorrect {
+    color: red;
+}
